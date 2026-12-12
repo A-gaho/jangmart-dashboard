@@ -16,8 +16,21 @@
     </section>
     <section class="card">
       <h2>상품군별 매출 (억 원)</h2>
+      <label class="picker">상품군 선택
+        <select id="groupSelect"><option value="">선택하세요 (막대를 눌러도 됩니다)</option></select>
+      </label>
       <div class="chart tall"><canvas id="category"></canvas></div>
     </section>
+    <div id="detail" hidden>
+      <section class="card">
+        <h2 id="groupMonthlyTitle"></h2>
+        <div class="chart"><canvas id="groupMonthly"></canvas></div>
+      </section>
+      <section class="card">
+        <h2 id="groupTopTitle"></h2>
+        <div class="chart tall"><canvas id="groupTop"></canvas></div>
+      </section>
+    </div>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="data.js"></script>
