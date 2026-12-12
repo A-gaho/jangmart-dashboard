@@ -47,11 +47,11 @@
     </header>
     <section id="kpis" class="kpis"></section>
     <section class="card insight">
-      <p class="conclusion">하반기 매출은 늘었으나, <b>할인 효과인지 점검이 필요합니다</b> <sup>1)</sup></p>
+      <p class="conclusion">하반기 매출은 늘었으나, <b>할인 효과인지 점검이 필요합니다</b> <sup>4)</sup></p>
       <div>
         <h2>시사점</h2>
         <ul>
-          <li>하반기 순매출 <b>17.62억</b>, 상반기(12.09억) 대비 <b>약 46% 증가</b></li>
+          <li>하반기 순매출 <b>17.62억</b>, 상반기(12.09억) 대비 <b>약 46% 증가</b> <sup>5)</sup></li>
           <li>소형가전이 순매출의 <b>약 25%</b> 차지</li>
           <li>할인율 1월 16.4% → 12월 <b>20.8%</b>로 상승</li>
         </ul>
@@ -74,7 +74,7 @@
         <div class="chart closing-height"><canvas id="monthly"></canvas></div>
       </section>
       <section class="card">
-      <h2>🧾 월 마감표 (원)</h2>
+      <h2>🧾 월 마감표 (원) <sup>6)</sup></h2>
       <div class="table-wrap">
         <table class="closing">
           <thead><tr><th>월</th><th>정가</th><th>할인</th><th>순매출</th></tr></thead>
@@ -84,7 +84,18 @@
       </div>
       </section>
     </div>
-    <div class="shop">
+    <div class="returns wide">        <strong>⚠️ 유의사항</strong>
+        <ul>
+          <li>반품 <b><span id="returnAmount"></span> (<span id="returnRows"></span>)</b>: 위 금액에서 제외(할인 후 금액의 1.5%), 중복 차감 금지 <sup>7)</sup></li>
+          <li>할인율과 매출의 동반 상승은 <b>인과관계를 뜻하지 않음</b> <sup>8)</sup></li>
+          <li>원가 자료 부재로 <b>이익 산출 불가</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2 class="group-title">② 점포·결제수단별 매출</h2>
+      <div class="shop">
       <section class="card">
         <h2>🏬 점포별 순매출</h2>
         <table class="closing"><thead><tr><th>구분</th><th>순매출(원)</th><th>비중</th></tr></thead><tbody id="storeBody"></tbody></table>
@@ -94,17 +105,18 @@
         <table class="closing"><thead><tr><th>구분</th><th>순매출(원)</th><th>비중</th></tr></thead><tbody id="payBody"></tbody></table>
       </section>
     </div>
-      <div class="returns wide">        <strong>⚠️ 유의사항</strong>
+      <div class="returns wide">
+        <strong>⚠️ 유의사항</strong>
         <ul>
-          <li>반품 <b><span id="returnAmount"></span> (<span id="returnRows"></span>)</b>: 위 금액에서 제외(할인 후 금액의 1.5%), 중복 차감 금지 <sup>2)</sup></li>
-          <li>할인율과 매출의 동반 상승은 <b>인과관계를 뜻하지 않음</b> <sup>3)</sup></li>
-          <li>원가 자료 부재로 <b>이익 산출 불가</b></li>
+          <li>2025년 <b>연간 합계</b>이며 월별 금액이 아님 (정상 거래, 반품 제외)</li>
+          <li>'온라인몰'은 <b>오프라인 점포와 성격이 다름</b>: 점포 간 단순 비교에 주의</li>
+          <li>결제수단별 금액은 <b>실제 입금액이 아님</b>: 수수료·입금일 자료 없음</li>
         </ul>
       </div>
     </section>
 
     <section class="group">
-      <h2 class="group-title">② 상품군별 매출</h2>
+      <h2 class="group-title">③ 상품군별 매출</h2>
     <div class="shop">
       <section class="card">
         <h2>🏷️ 상품군별 매출 (억 원)</h2>
@@ -129,9 +141,14 @@
     </section>
 
     <footer class="footnotes">
-      <p>1) 월별 순매출과 할인율은 함께 오르는 관계가 있음 (상관계수 0.84, 1에 가까울수록 같이 움직임).<br>&emsp;할인율은 1월 16.4%에서 12월 20.8%로 올랐고, 같은 기간 순매출도 1.81억에서 3.45억으로 늘었음.<br>&emsp;다만 1년치 12개월 자료뿐이고 계절·행사 영향을 나눌 수 없어, 할인 때문에 늘었다고 볼 수는 없음.</p>
-      <p>2) 매출 금액은 '정상' 거래만 합산. 반품액은 '반품' 행의 총구매금액 합계.</p>
-      <p>3) 계절·행사 등 다른 요인을 구분할 수 없음. 같은 상품의 구매 1줄당 수량은 할인 구간별 1.29~1.35개로 비슷함. 판매된 기록만 있어 구매 고객의 증감 효과는 확인 불가.</p>
+      <p>1) 순매출은 '정상' 거래의 총구매금액(할인 후 금액) 합계. 반품은 제외. 부가세 포함 여부는 자료에 없음.</p>
+      <p>2) 객단가 = 순매출 ÷ 주문 건수(거래번호 기준). 원 단위에서 반올림해, 곱한 값이 순매출과 조금 다를 수 있음.</p>
+      <p>3) 정가 매출 = 판매수량 × 상품단가로 계산한 값. 할인율 = 할인금액 ÷ 정가 매출. 억 단위 숫자는 반올림.</p>
+      <p>4) 월별 순매출과 할인율은 함께 오르는 관계가 있음 (상관계수 0.84, 1에 가까울수록 같이 움직임).<br>&emsp;할인율은 1월 16.4%에서 12월 20.8%로 올랐고, 같은 기간 순매출도 1.81억에서 3.45억으로 늘었음.<br>&emsp;다만 1년치 12개월 자료뿐이고 계절·행사 영향을 나눌 수 없어, 할인 때문에 늘었다고 볼 수는 없음.</p>
+      <p>5) 상반기는 1~6월, 하반기는 7~12월 합계. 2025년 자료만 있어 전년 대비 증감은 알 수 없음.</p>
+      <p>6) 주문일자 기준으로 합산한 값이며, 회계 마감이나 입금 내역과 대조한 금액은 아님.</p>
+      <p>7) 반품액은 '반품' 거래의 총구매금액 합계. 비율 1.5%는 반품을 포함한 할인 후 금액 대비.</p>
+      <p>8) 계절·행사 등 다른 요인을 구분할 수 없음. 같은 상품의 구매 1줄당 수량은 할인 구간별 1.29~1.35개로 비슷함. 판매된 기록만 있어 구매 고객의 증감 효과는 확인 불가.</p>
       <p>※ 교육용 합성 데이터 (2025년 1월 1일 ~ 12월 31일)</p>
     </footer>
   </main>

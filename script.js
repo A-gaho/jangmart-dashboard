@@ -3,10 +3,10 @@ const [total, orders, perOrder, customers, rate] = DATA.kpis;
 const item = k => `<div class="item" title="${k.method}"><div class="name">${k.name}</div><div class="value">${k.value}</div></div>`;
 document.getElementById("kpis").innerHTML = `
   <div class="top">
-    <div class="item main" title="${total.method}"><div class="name">순매출</div><div class="value">${total.value}</div></div>
-    ${item(orders)}<span class="op">×</span>${item(perOrder)}<span class="divider"></span>${item(customers)}
+    <div class="item main" title="${total.method}"><div class="name">순매출 <sup>1)</sup></div><div class="value">${total.value}</div></div>
+    ${item(orders)}<span class="op">×</span>${item(perOrder).replace("</div><div", " <sup>2)</sup></div><div")}<span class="divider"></span>${item(customers)}
   </div>
-  <div class="bar-label">정가 매출 <b id="flowGross"></b></div>
+  <div class="bar-label">정가 매출 <b id="flowGross"></b> <sup>3)</sup></div>
   <div class="bar"><div class="net" id="flowNetBar">순매출 <b id="flowNet"></b></div><div class="cut">할인 <b id="flowDiscount"></b> (${rate.value})</div></div>
   <p class="note">2025년 1월 1일 ~ 12월 31일, 정상 거래 · 정가 = 판매수량 × 상품단가</p>`;
 
@@ -164,7 +164,10 @@ showGroup(DATA.category.labels[0]);
 // 점포별·결제수단별 합계표 (위 순매출과 합계가 같아야 한다)
 function fillCheck(id, rows) {
   const sum = rows.reduce((a, r) => a + r[1], 0);
-  const tr = (name, v) => `<tr><th>${name}</th><td>${v.toLocaleString()}</td><td>${(v / sum * 100).toFixed(1)}%</td></tr>`;
+  // 비중 칸 막대: 월 마감표처럼 표에서 가장 큰 값을 100%로 (합계 줄은 제외)
+  const max = Math.max(...rows.map(r => r[1]));
+  const heat = v => v > max ? "" : ` class="net" style="--w:${Math.round(v / max * 100)}%"`;
+  const tr = (name, v) => `<tr><th>${name}</th><td>${v.toLocaleString()}</td><td${heat(v)}>${(v / sum * 100).toFixed(1)}%</td></tr>`;
   document.getElementById(id).innerHTML = rows.map(r => tr(r[0], r[1])).join("") + `<tr class="total">${tr("합계", sum).slice(4)}`;
 }
 fillCheck("storeBody", DATA.check.store);
