@@ -4,33 +4,136 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>장마트 실적 대시보드</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&display=swap">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>장마트 실적 대시보드</h1>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="duck" viewBox="0 0 120 120">
+      <g stroke="#5b4032" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 108q-10 8 4 8t8-8M70 108q-6 8 8 8t4-8" fill="#f59a3c"/>
+        <ellipse cx="62" cy="84" rx="36" ry="28" fill="#ffdc4a"/>
+        <circle cx="58" cy="42" r="34" fill="#ffdc4a"/>
+        <path d="M56 9q-4-9 8-7-8 3-2 8" fill="#ffdc4a"/>
+        <path d="M36 70q22 12 44 0l-2 10q-20 9-40 0Z" fill="#8fc7e8"/>
+        <path d="M82 82q14-2 12 8t-18 8" fill="#ffdc4a"/>
+        <path d="M46 50q12-8 24 0-2 11-12 11t-12-11Z" fill="#f59a3c"/>
+      </g>
+      <g fill="#5b4032"><circle cx="43" cy="38" r="4"/><circle cx="73" cy="38" r="4"/></g>
+      <g fill="#ff9f8f" opacity=".7"><ellipse cx="35" cy="50" rx="6" ry="4"/><ellipse cx="81" cy="50" rx="6" ry="4"/></g>
+    </symbol>
+    <symbol id="duck-brown" viewBox="0 0 120 120">
+      <g stroke="#5b4032" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M46 108q-10 8 4 8t8-8M70 108q-6 8 8 8t4-8" fill="#ffc24a"/>
+        <ellipse cx="62" cy="84" rx="36" ry="28" fill="#c8915f"/>
+        <circle cx="58" cy="42" r="34" fill="#c8915f"/>
+        <path d="M56 9q-4-9 8-7-8 3-2 8" fill="#c8915f"/>
+        <path d="M36 70q22 12 44 0l-2 10q-20 9-40 0Z" fill="#8fc7e8"/>
+        <path d="M82 82q14-2 12 8t-18 8" fill="#c8915f"/>
+        <path d="M46 50q12-8 24 0-2 11-12 11t-12-11Z" fill="#ffc24a"/>
+      </g>
+      <g fill="#5b4032"><circle cx="43" cy="38" r="4"/><circle cx="73" cy="38" r="4"/></g>
+      <g fill="#ff9f8f" opacity=".7"><ellipse cx="35" cy="50" rx="6" ry="4"/><ellipse cx="81" cy="50" rx="6" ry="4"/></g>
+    </symbol>
+    <symbol id="cart" viewBox="0 0 60 52"><g stroke="#5b4032" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" fill="#ffdf7e"><path d="M3 4h8l6 30h30" fill="none"/><path d="M13 12h43l-7 18H17Z"/><circle cx="21" cy="44" r="4"/><circle cx="43" cy="44" r="4"/></g></symbol>
+    <symbol id="milk" viewBox="0 0 36 52"><g stroke="#5b4032" stroke-width="3" stroke-linejoin="round"><path d="M5 18l7-11h12l7 11v31H5Z" fill="#fff"/><path d="M5 27h26v12H5Z" fill="#a9d3ee"/><path d="M12 7V3h12v4" fill="#fff"/></g></symbol>
+    <symbol id="apple" viewBox="0 0 44 44"><g stroke="#5b4032" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 14C10 6 2 16 6 28s11 14 16 10c5 4 12 2 16-10s-4-22-16-14Z" fill="#e9695c"/><path d="M22 14q0-8 6-10" fill="none"/></g></symbol>
+  </svg>
+    <header class="hero">
+      <div class="watermark" aria-hidden="true"><small>JANG MART</small>2025</div>
+      <h1>장마트에선 얼마나 담겼을까?</h1>
+      <p>2025년 매출을 월별·상품별로 한눈에 정리했어요</p>
+    </header>
     <section id="kpis" class="kpis"></section>
-    <section class="card">
-      <h2>월별 매출 추이 (억 원)</h2>
-      <div class="chart"><canvas id="monthly"></canvas></div>
+    <section class="card insight">
+      <p class="conclusion">하반기 매출은 늘었으나, <b>할인 효과인지 점검이 필요합니다</b> <sup>1)</sup></p>
+      <div>
+        <h2>시사점</h2>
+        <ul>
+          <li>하반기 순매출 <b>17.62억</b>, 상반기(12.09억) 대비 <b>약 46% 증가</b></li>
+          <li>소형가전이 순매출의 <b>약 25%</b> 차지</li>
+          <li>할인율 1월 16.4% → 12월 <b>20.8%</b>로 상승</li>
+        </ul>
+      </div>
+      <div>
+        <h2>추가 확인 사항</h2>
+        <ul>
+          <li>하반기 증가 원인 (행사, 계절, 고객 수)</li>
+          <li>할인율 상승 배경 및 할인 정책 점검</li>
+          <li>원가 자료 확보 후 상품군별 이익 확인</li>
+        </ul>
+      </div>
     </section>
-    <section class="card">
-      <h2>상품군별 매출 (억 원)</h2>
-      <label class="picker">상품군 선택
-        <select id="groupSelect"><option value="">선택하세요 (막대를 눌러도 됩니다)</option></select>
-      </label>
-      <div class="chart tall"><canvas id="category"></canvas></div>
-    </section>
-    <div id="detail" hidden>
+    <section class="group">
+      <h2 class="group-title">① 월별 매출과 할인</h2>
+    <div class="shop">
       <section class="card">
-        <h2 id="groupMonthlyTitle"></h2>
-        <div class="chart"><canvas id="groupMonthly"></canvas></div>
+        <h2>📈 월별 순매출과 할인율</h2>
+        <p class="note">마우스를 올리면 마감표에 표시되고, 누르면 고정됩니다</p>
+        <div class="chart closing-height"><canvas id="monthly"></canvas></div>
       </section>
       <section class="card">
-        <h2 id="groupTopTitle"></h2>
-        <div class="chart tall"><canvas id="groupTop"></canvas></div>
+      <h2>🧾 월 마감표 (원)</h2>
+      <div class="table-wrap">
+        <table class="closing">
+          <thead><tr><th>월</th><th>정가</th><th>할인</th><th>순매출</th></tr></thead>
+          <tbody id="closingBody"></tbody>
+          <tfoot id="closingFoot"></tfoot>
+        </table>
+      </div>
       </section>
     </div>
+    <div class="shop">
+      <section class="card">
+        <h2>🏬 점포별 순매출</h2>
+        <table class="closing"><thead><tr><th>구분</th><th>순매출(원)</th><th>비중</th></tr></thead><tbody id="storeBody"></tbody></table>
+      </section>
+      <section class="card">
+        <h2>💳 결제수단별 순매출</h2>
+        <table class="closing"><thead><tr><th>구분</th><th>순매출(원)</th><th>비중</th></tr></thead><tbody id="payBody"></tbody></table>
+      </section>
+    </div>
+      <div class="returns wide">        <strong>⚠️ 유의사항</strong>
+        <ul>
+          <li>반품 <b><span id="returnAmount"></span> (<span id="returnRows"></span>)</b>: 위 금액에서 제외(할인 후 금액의 1.5%), 중복 차감 금지 <sup>2)</sup></li>
+          <li>할인율과 매출의 동반 상승은 <b>인과관계를 뜻하지 않음</b> <sup>3)</sup></li>
+          <li>원가 자료 부재로 <b>이익 산출 불가</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="group">
+      <h2 class="group-title">② 상품군별 매출</h2>
+    <div class="shop">
+      <section class="card">
+        <h2>🏷️ 상품군별 매출 (억 원)</h2>
+        <p class="note">막대를 누르면 오른쪽에 자세히 나옵니다 · 할인율 = 할인 ÷ 정가</p>
+        <div class="chart full"><canvas id="category"></canvas></div>
+      </section>
+      <section class="card" id="detail">
+        <h2 id="groupMonthlyTitle"></h2>
+        <div class="chart half"><canvas id="groupMonthly"></canvas></div>
+        <h2 class="sub" id="groupTopTitle"></h2>
+        <div class="chart half"><canvas id="groupTop"></canvas></div>
+      </section>
+    </div>
+      <div class="returns wide">
+        <strong>⚠️ 유의사항</strong>
+        <ul>
+          <li>순위는 <b>매출액 기준</b>이며 판매 수량 순위가 아님 (정상 거래, 연간 합계)</li>
+          <li>상품군 간 할인율 차이가 작아(18.7~20.7%) <b>순위 차이를 할인으로 설명하기 어려움</b></li>
+          <li>원가 자료 부재로 <b>매출 1위가 이익 1위인지는 알 수 없음</b></li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footnotes">
+      <p>1) 월별 순매출과 할인율은 함께 오르는 관계가 있음 (상관계수 0.84, 1에 가까울수록 같이 움직임).<br>&emsp;할인율은 1월 16.4%에서 12월 20.8%로 올랐고, 같은 기간 순매출도 1.81억에서 3.45억으로 늘었음.<br>&emsp;다만 1년치 12개월 자료뿐이고 계절·행사 영향을 나눌 수 없어, 할인 때문에 늘었다고 볼 수는 없음.</p>
+      <p>2) 매출 금액은 '정상' 거래만 합산. 반품액은 '반품' 행의 총구매금액 합계.</p>
+      <p>3) 계절·행사 등 다른 요인을 구분할 수 없음. 같은 상품의 구매 1줄당 수량은 할인 구간별 1.29~1.35개로 비슷함. 판매된 기록만 있어 구매 고객의 증감 효과는 확인 불가.</p>
+      <p>※ 교육용 합성 데이터 (2025년 1월 1일 ~ 12월 31일)</p>
+    </footer>
   </main>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="data.js"></script>
